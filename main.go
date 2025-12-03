@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	gitops.GetStatus("cubits")
+	gitops.GetStatus("/home/cubi/Project/test")
 }

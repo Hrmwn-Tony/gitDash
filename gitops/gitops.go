@@ -1,7 +1,9 @@
 package gitops
 
 import (
+	"bufio"
 	"fmt"
+	"log"
 	"os"
 	"os/exec"
 	"strings"
@@ -10,6 +12,13 @@ import (
 type GitObject struct {
 	Filename string
 	Status   string
+}
+
+type GitLog struct {
+	Commit  string
+	User    string
+	Email   string
+	Message string
 }
 
 func GetStatus(filepath string) ([]GitObject, error) {
@@ -62,4 +71,34 @@ func ParseStatus(raw_input string) []GitObject { //Process log message from git 
 	}
 
 	return files
+}
+
+//func GitAnatomy()
+
+func GitLog(filepath string, branch string) []GitLog {
+	logs_file = filepath + "/.git/logs/refs/heads/" + branch + "txt"
+	var logs []GitLog
+
+	file, err := os.Open(logs_file)
+	if err != nil {
+		log.Fatalf("failed to open")
+	}
+
+	defer file.Close()
+	reader := bufio.NewReader(file)
+
+	for {
+		line, err := reader.ReadString("\n")
+
+		if err != nil {
+			if err.Error() == "EOF" {
+				break
+			}
+		}
+
+		log.Fatalf("error reading file: ")
+	}
+
+	logs = append(logs, line)
+
 }

@@ -88,17 +88,25 @@ func GitLog(filepath string, branch string) []GitLog {
 	reader := bufio.NewReader(file)
 
 	for {
-		line, err := reader.ReadString("\n")
+		line, err := reader.ReadString("\n") //this will lead to problem if commit has multiple file, but no git save the commit message somewhere. 
 
 		if err != nil {
 			if err.Error() == "EOF" {
 				break
 			}
+			log.Fatalf("error reading file: ")
 		}
 
-		log.Fatalf("error reading file: ")
+		
 	}
 
 	logs = append(logs, line)
 
+}
+
+func gitParseLog(string) GitLog {
+	currentLog := GitLog {
+		commit :
+		
+	}
 }

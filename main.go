@@ -1,9 +1,12 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/Hrmwn-Tony/gitdash/gitops"
 )
 
 func main() {
-	gitops.GetStatus("/home/cubi/Project/test")
+	logs, _ := gitops.GetLog("/home/cubi/Project/gitdash/", "master")
+	fmt.Println(len(logs))
 }

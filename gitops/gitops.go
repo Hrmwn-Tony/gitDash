@@ -3,6 +3,7 @@ package gitops
 import (
 	"bufio"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"os/exec"
@@ -15,10 +16,12 @@ type GitObject struct {
 }
 
 type GitLog struct {
-	Commit  string
-	User    string
-	Email   string
-	Message string
+	CommitLong  string
+	CommitShort string
+	User        string
+	Email       string
+	Message     string
+	Date        string
 }
 
 func GetStatus(filepath string) ([]GitObject, error) {
@@ -75,38 +78,45 @@ func ParseStatus(raw_input string) []GitObject { //Process log message from git 
 
 //func GitAnatomy()
 
-func GitLog(filepath string, branch string) []GitLog {
-	logs_file = filepath + "/.git/logs/refs/heads/" + branch + "txt"
+func GetLog(filepath string, branch string) ([]GitLog, error) {
+	logs_file := filepath + ".git/logs/refs/heads/" + branch
+	fmt.Println(logs_file)
 	var logs []GitLog
 
 	file, err := os.Open(logs_file)
 	if err != nil {
 		log.Fatalf("failed to open")
+		return nil, err
 	}
 
 	defer file.Close()
 	reader := bufio.NewReader(file)
 
 	for {
-		line, err := reader.ReadString("\n") //this will lead to problem if commit has multiple file, but no git save the commit message somewhere. 
+		line, err := reader.ReadString('\n') //this will lead to problem if commit has multiple file, but no git save the commit message somewhere.
 
 		if err != nil {
-			if err.Error() == "EOF" {
+			if err == io.EOF {
 				break
 			}
 			log.Fatalf("error reading file: ")
+			return nil, err
 		}
 
-		
+		logs = append(logs, gitParseLog(line))
 	}
 
-	logs = append(logs, line)
-
+	return logs, nil
 }
 
-func gitParseLog(string) GitLog {
-	currentLog := GitLog {
-		commit :
-		
+func gitParseLog(loginput string) GitLog {
+	logs := strings.Fields(loginput)
+	currentLog := GitLog{
+		CommitLong:  logs[1],
+		CommitShort: logs[1][(len(logs[1]) - 6):],
+		User:        logs[2],
+		Email:       logs[3],
+		Date:        logs[4], // May finish later
 	}
+	return currentLog
 }
